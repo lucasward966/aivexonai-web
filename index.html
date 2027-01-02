@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>世界时钟 · Aivexon</title>
+    <meta
+      name="description"
+      content="查看北京、东京、纽约等城市的当前时间、日出日落与周序号，在线换算会议时间。"
+    />
+    <link rel="canonical" href="https://aivexonai.com/" />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./_assets/styles.css" />
+    <script defer src="./_assets/app.js"></script>
+  <script defer src="./_assets/crypto-pay.js"></script>
+</head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a href="./" class="logo"
+          ><img src="./_assets/brand-logo.svg" alt="Aivexon" /></a
+        ><a href="./" aria-current="page">世界时钟</a
+        ><a href="explore.html">时间换算</a><a href="./#cities">城市时区</a
+        ><button data-search aria-label="搜索城市">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0" />
+          </svg></button
+        ><button id="menu" aria-label="菜单" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 5h20M2 12h20M2 19h20" />
+          </svg>
+        </button>
+        <div hidden id="links">
+          <a href="./" aria-current="page">世界时钟</a
+          ><a href="explore.html">时间换算</a><a href="./#cities">城市时区</a
+          ><a href="./#faq">常见问题</a><a href="about.html">关于 Aivexon</a
+          ><a href="privacy.html">隐私说明</a>
+        </div>
+      </nav>
+    </header>
+    <dialog>
+      <button aria-label="关闭" id="close">×</button>
+      <h2>切换城市</h2>
+      <input
+        type="search"
+        placeholder="输入城市、英文名或时区"
+        aria-label="搜索城市"
+        autofocus
+      />
+      <div id="results"></div>
+    </dialog>
+    <main>
+      <section class="wrap hero">
+        <div class="top">
+          <h1>
+            <button data-search>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M20 10Q20 15 12 22 4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+                /></svg
+              ><span id="place">中国，北京</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 9l7 7 7-7" />
+              </svg>
+            </button>
+          </h1>
+          <div class="controls">
+            <button id="format">24 小时制</button
+            ><button id="expand" aria-label="全屏时钟">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="display"><time id="big"></time><b id="period"></b></div>
+        <div id="date"></div>
+        <div id="solar">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M3 9l2 2m14 0 2-2"
+            /></svg
+          >日出 <b></b
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 2v6m-3-3 3 3 3-3M3 9l2 2m14 0 2-2"
+            /></svg
+          >日落 <b></b
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+            /></svg
+          >昼长 <b></b>
+        </div>
+        <div class="sectionline">
+          <h2>世界时钟</h2>
+          <button data-search>
+            切换城市
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0" />
+            </svg>
+          </button>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="cities">
+        <div class="wrap">
+          <div id="zones"></div>
+          <div id="cloud"></div>
+        </div>
+      </section>
+      <blockquote>
+        “每座城市都有自己的清晨。”<small
+          >AIVEXON &nbsp; / &nbsp; WORLD CLOCK</small
+        >
+      </blockquote>
+      <section class="wrap tool">
+        <h2>跨时区换算</h2>
+        <p>
+          选择出发城市的日期和时间，查看另一座城市的当地时间。下图标出两地在同一时刻的位置。
+        </p>
+        <div class="fields">
+          <label>出发城市<select id="from"></select></label
+          ><button aria-label="交换城市" id="swap">⇄</button
+          ><label>目标城市<select id="to"></select></label
+          ><label
+            >当地日期<input
+              type="date"
+              id="day"
+              min="2000-01-01"
+              max="2099-12-31" /></label
+          ><label>当地时间<input type="time" id="hour" /></label>
+        </div>
+        <output></output>
+        <div class="tabs">
+          <button aria-pressed="true">全天对照</button
+          ><button aria-pressed="false">共同工作时间</button>
+        </div>
+        <div id="chart"></div>
+        <p id="note"></p>
+      </section>
+      <section class="wrap story">
+        <h2>跨时区协作指南</h2>
+        <div>
+          <h3>先看日期，再看几点</h3>
+          <p>
+            北京周一早晨九点，洛杉矶往往还在过周日。约跨国会议时，如果只发一个小时数，对方很容易在日历里选错一天。先把发起人所在城市设为出发城市，输入约定日期，再把结果里的年月日和星期一起写进邀请。周一的晨会和周五的晚间交接尤其值得多看一眼。
+          </p>
+        </div>
+        <div>
+          <h3>为下一次会议重新换算</h3>
+          <p>
+            纽约和伦敦都有夏令时，两地调整时钟的日期却经常错开。平常相差五小时的城市，在部分星期里可能只差四小时。安排系列会议时，先确定哪一方需要固定当地时间，再分别检查三月和十一月的几次会议。若有变化，在邀请里标明以哪个城市的时间为准。
+          </p>
+        </div>
+        <div>
+          <h3>找到都方便的通话时间</h3>
+          <p>
+            切换到「共同工作时间」，查看两座城市同时处于当地九点至十八点之间的时段。图上每一列代表同一个瞬间，沿竖直方向读，就能对照双方的钟点。如果找不到共同的白天，可以轮流安排早晚会议，或提前录好演示，让同事在上班后直接反馈。
+          </p>
+        </div>
+        <div>
+          <h3>把交接写到具体时刻</h3>
+          <p>
+            准备发布、直播或限时活动时，避免只写“当地午夜”。例如周五结束时关停报名，可以写成“东京时间周六
+            00:00
+            截止”。再换算到值班同事所在城市，为检查页面、确认库存和处理延迟预留时间。跨月或跨年时，记得把年份也写上。
+          </p>
+        </div>
+        <div>
+          <h3>北京与新德里 · 留意半小时</h3>
+          <p>
+            北京时间下午两点整，新德里是上午十一点半。如果计划开九十分钟的项目评审，会议会一直持续到新德里下午一点。把开始时间延后两小时，北京下午四点开场，新德里下午一点半加入，双方都能在傍晚前结束。用换算器分别输入开始与结束时间，可以检查整场活动有没有占用午休。
+          </p>
+        </div>
+        <div>
+          <h3>东京与上海 · 把到达时间换回来</h3>
+          <p>
+            东京比上海快一小时。一张从上海上午九点出发、东京当地时间下午一点到达的机票，两个钟面相差四小时，实际行程只有三小时。估算旅途时长时，把到达地设为出发城市，输入票面上的抵达日期和时刻，再把换算出的上海时间与起飞时间相减。遇到夜间航班，先检查抵达日期旁有没有次日标记。
+          </p>
+        </div>
+        <div>
+          <h3>伦敦与纽约 · 给直播留出缓冲</h3>
+          <p>
+            假设伦敦下午三点开播，两城相差五小时时，纽约观众会在上午十点看到直播。若当周只相差四小时，纽约的开播时间就变成上午十一点。发送提醒前，分别换算彩排日和正式播出日。需要提前半小时接入的嘉宾，也应该收到一条单独写明接入时刻的通知。
+          </p>
+        </div>
+        <div>
+          <h3>悉尼与洛杉矶 · 提前核对星期</h3>
+          <p>
+            当悉尼准备开始周一的工作时，洛杉矶通常还在过周日。两城分处南北半球，夏令时的切换方向也不同。做周报时，可以先把悉尼周一上午的汇总时刻换到洛杉矶，再倒推当地最后一个工作日下午的提交时间。这样，负责汇总的人一上班就能看到完整资料。
+          </p>
+        </div>
+      </section>
+      <section class="wrap" id="faq">
+        <h2>常见问题</h2>
+        <details>
+          <summary>主时钟的时间从哪里来？</summary>
+          <p>
+            Aivexon
+            每秒读取设备的系统时间，再用浏览器的时区数据转换为所选城市的当地时间。网页没有独立校准设备的功能。如果所有城市都快了几分钟，请先检查系统的自动日期与时间设置。
+          </p>
+        </details>
+        <details>
+          <summary>怎样保留常用城市？</summary>
+          <p>
+            点击左上方的城市名，输入中文名称、英文名或时区名称。选中结果后，主时钟、日期和日照信息会一起更新。把带城市参数的网址加入书签，下次就能直接回到这座城市。
+          </p>
+        </details>
+        <details>
+          <summary>太阳图标和月亮图标表示什么？</summary>
+          <p>
+            城市卡片依据当地当天的估算日出和日落切换图标。日照时间按城市中心附近的经纬度计算，取整到分钟。海拔、山脉遮挡和天气都可能影响实际看到太阳的时刻。
+          </p>
+        </details>
+        <details>
+          <summary>为什么有的时差不是整数？</summary>
+          <p>
+            各地采用的标准时间并不总是以整小时为单位。例如新德里比协调世界时快五小时三十分钟。换算时保留分钟，才能把当地九点半的电话准确放进另一地的日程。
+          </p>
+        </details>
+        <details>
+          <summary>换季时为什么会遇到两个相同的时间？</summary>
+          <p>
+            时钟向后拨时，一段钟点会出现两次。换算器会分别列出两个瞬间对应的结果。向前拨时，一段钟点会被跳过，如果选到不存在的时间，请改选调整前或调整后的时刻。
+          </p>
+        </details>
+        <details>
+          <summary>第几周是怎么计算的？</summary>
+          <p>
+            周序号以星期一为一周的开始。包含当年第一个星期四的那一周记作第一周。因此一月初的几天可能仍属于上一年的最后一周，十二月底也可能已经进入下一年的第一周。
+          </p>
+        </details>
+        <details>
+          <summary>为什么全屏后数字还在变化？</summary>
+          <p>
+            全屏只隐藏导航和其他内容，主时钟继续跟随系统时间。点击退出按钮或按退出键即可返回。若浏览器暂停了后台页面，回到页面时会重新读取当前时间，无需手动补上经过的秒数。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>AIVEXON</strong>
+          <p>aivexonai.com · 世界时钟</p>
+        </div>
+        <div>
+          时间工具<a href="./">世界时钟</a><a href="explore.html">跨时区换算</a>
+        </div>
+        <div>
+          城市指南<a href="./#cities">时区索引</a><a href="./#faq">常见问题</a>
+        </div>
+        <div>
+          Aivexon<a href="about.html">关于我们</a
+          ><a href="privacy.html">隐私说明</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

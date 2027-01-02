@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>关于我们 · Aivexon</title>
+    <meta
+      name="description"
+      content="了解 Aivexon 世界时钟的起点和设计原则。"
+    />
+    <link rel="canonical" href="https://aivexonai.com/about.html" />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./_assets/styles.css" />
+    <script defer src="./_assets/app.js"></script>
+  <script defer src="./_assets/crypto-pay.js"></script>
+</head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a href="./" class="logo"
+          ><img src="./_assets/brand-logo.svg" alt="Aivexon" /></a
+        ><a href="./">世界时钟</a><a href="explore.html">时间换算</a
+        ><a href="./#cities">城市时区</a
+        ><button data-search aria-label="搜索城市">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0" />
+          </svg></button
+        ><button id="menu" aria-label="菜单" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 5h20M2 12h20M2 19h20" />
+          </svg>
+        </button>
+        <div hidden id="links">
+          <a href="./">世界时钟</a><a href="explore.html">时间换算</a
+          ><a href="./#cities">城市时区</a><a href="./#faq">常见问题</a
+          ><a href="about.html">关于 Aivexon</a
+          ><a href="privacy.html">隐私说明</a>
+        </div>
+      </nav>
+    </header>
+    <dialog>
+      <button aria-label="关闭" id="close">×</button>
+      <h2>切换城市</h2>
+      <input
+        type="search"
+        placeholder="输入城市、英文名或时区"
+        aria-label="搜索城市"
+        autofocus
+      />
+      <div id="results"></div>
+    </dialog>
+    <main>
+      <section class="wrap story">
+        <h1>关于 Aivexon</h1>
+        <div>
+          <h3>从一句“明早见”开始</h3>
+          <p>
+            当北京的同事说“明早见”，纽约的伙伴可能还在看今天的日历。我们做
+            Aivexon，想让一份简短的会议邀请就能说清楚双方的日期和时间。打开页面先看到钟，再看星期、日照与其他城市。每一层信息都对应安排日程时的一个判断。
+          </p>
+        </div>
+        <div>
+          <h3>让细节可核对</h3>
+          <p>
+            我们把城市放在时区缩写前面，因为同一个缩写可能在不同地方指向不同的时间。我们也保留分钟、跨日提示和夏令时重复时刻。看见两个可能的答案，比收到一条含糊的提醒更有用。
+          </p>
+        </div>
+        <div>
+          <h3>把计算留在设备上</h3>
+          <p>
+            搜索、时区转换和日照估算都在浏览器里完成。无需注册，无需授予位置权限。我们只展示内置城市，日照按近似坐标估算，时钟精度取决于设备。需要核对正式交通班次时，请以承运方公布的当地日期和时间为准。
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>AIVEXON</strong>
+          <p>aivexonai.com · 世界时钟</p>
+        </div>
+        <div>
+          时间工具<a href="./">世界时钟</a><a href="explore.html">跨时区换算</a>
+        </div>
+        <div>
+          城市指南<a href="./#cities">时区索引</a><a href="./#faq">常见问题</a>
+        </div>
+        <div>
+          Aivexon<a href="about.html">关于我们</a
+          ><a href="privacy.html">隐私说明</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
